@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>The Long-Haired Kings: Soissons 486</title>
+<style>body{margin:0;min-height:100vh;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none}canvas{width:min(100vw,128vh);image-rendering:pixelated}#pad{display:none;flex-wrap:wrap;justify-content:center}#pad button{width:48px;height:48px;margin:3px;background:#234;color:#fff;border:2px solid #8ac;border-radius:8px}@media(pointer:coarse){#pad{display:flex}}canvas{width:min(100vw,calc((100vh - 210px)*1.43))}#top button{margin:3px;padding:8px 14px;background:#402008;color:#f8d048;border:2px solid #e8c060;font:bold 14px monospace}#pad{width:100%;justify-content:space-between;touch-action:none}#pad div{display:grid;grid-template-columns:repeat(3,54px)}#pad button{width:50px;height:50px;margin:2px;font:bold 11px monospace}@media(orientation:landscape) and (pointer:coarse){canvas{width:min(100vw,calc((100vh - 44px)*1.43))}#pad{position:fixed;bottom:4px;opacity:.6;pointer-events:none}#pad button{pointer-events:auto}}</style></head><body><div id="top"></div><canvas id="c" width="320" height="224"></canvas><div id="pad"></div><script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const R=(c,x,y,w=1,h=1,q=g)=>{q.fillStyle=c;q.fillRect(x|0,y|0,w,h)};
+const L={en:{title:'THE LONG-HAIRED KINGS',sub:'I. Soissons, 486',go:'Press Space or tap',pause:['Resume','Music: ','Language: English','Restart'],
+keys:['Arrows: move (tap twice to charge)','Space: sword, 3-hit combo','C: jump, then Space: leap strike','Z: kick   X: war cry (full bar)','P: pause  M: music  L: language'],
+story:[['','Winter is long in Tournai. King Childeric is dead. His tomb is filled with gold, horses and golden bees.'],['','His son Chlodovech is about 15. The great of Gaul do not yet fear him.'],['Chlodovech','Five winters I have waited. Rome is gone in the west, yet a Roman still rules Soissons.'],['Ragnachar','Syagrius, son of Aegidius. My warriors march with you, cousin.'],['Chlodovech','Then send him word. Let him choose the field.']],
+talk:[[['Ragnachar','Roman scouts at the old wall! Show them a Frank.']],[['Chlodovech','Where is Chararic?'],['Ragnachar','Standing apart with his men, waiting to see who wins. Remember that.']],[['Chlodovech','Their line is breaking. Forward, to the city!']],[['Syagrius','I am the last of Rome in Gaul. Come and take it, boy!']]],
+end:[['','Syagrius flees to Toulouse, to Alaric II, king of the Visigoths. Alaric, fearing war, sends him back in chains. Chlodovech has him secretly killed.'],['','After the victory, Chlodovech asks for a sacred vase. A warrior smashes it: "You get only your share!"'],['','A year later, at a review of arms, the king splits the man\'s skull. "So you did to the vase at Soissons."'],['','Chlodovech means "famous in battle". It became Louis. Next: Tolbiac and the baptism.']],lose:'Chlodovech has fallen. Space to retry'},
+fr:{title:'LES ROIS CHEVELUS',sub:'I. Soissons, 486',go:'Espace ou touchez',pause:['Reprendre','Musique : ','Langue : français','Recommencer'],
+keys:['Flèches : bouger (2 fois : charge)','Espace : épée, combo de 3 coups','C : saut, puis Espace : frappe','Z : pied   X : cri (jauge pleine)','P : pause  M : musique  L : langue'],
+story:[['','L\'hiver est long à Tournai. Le roi Childéric est mort. Sa tombe est remplie d\'or, de chevaux et d\'abeilles d\'or.'],['','Son fils Chlodovech a environ 15 ans. Les grands de Gaule ne le craignent pas encore.'],['Chlodovech','J\'ai attendu cinq hivers. Rome est tombée en Occident, mais un Romain règne encore à Soissons.'],['Ragnachar','Syagrius, fils d\'Aegidius. Mes guerriers marchent avec toi, cousin.'],['Chlodovech','Alors qu\'on le défie. Qu\'il choisisse le champ.']],
+talk:[[['Ragnachar','Des éclaireurs romains au vieux mur ! Montre-leur un Franc.']],[['Chlodovech','Où est Chararic ?'],['Ragnachar','À l\'écart avec ses hommes, attendant le vainqueur. Souviens-t\'en.']],[['Chlodovech','Leur ligne cède. En avant, vers la cité !']],[['Syagrius','Je suis le dernier de Rome en Gaule. Viens la prendre, gamin !']]],
+end:[['','Syagrius fuit à Toulouse chez Alaric II, roi des Wisigoths. Craignant la guerre, Alaric le livre enchaîné. Chlodovech le fait tuer en secret.'],['','Après la victoire, Chlodovech réclame un vase sacré. Un guerrier le brise : « Tu n\'auras que ta part ! »'],['','Un an plus tard, à la revue des armes, le roi lui fend le crâne. « Ainsi as-tu fait au vase de Soissons. »'],['','Chlodovech signifie « illustre au combat » : Louis. À suivre : Tolbiac et le baptême.']],lose:'Chlodovech est tombé. Espace pour reprendre'}};
+const CARD={en:['486. The Franks march south from Tournai. Their own weapon is the francisca, a throwing axe. Gather them and throw!','For five centuries Gaul has lived under Rome. Its roads, villas and cities are a rich prize.','Gregory of Tours tells that Chararic, a Frankish king, waited to see who would win. Chlodovech did not forget.','Soissons is in sight, the last Roman stronghold of the north. One man stands in the way.'],
+fr:['486. Les Francs quittent Tournai vers le sud. Leur arme à eux est la francisque, une hache de jet. Ramassez et lancez !','Depuis cinq siècles la Gaule vit sous Rome. Ses routes, ses villas et ses cités sont un riche butin.','Selon Grégoire de Tours, Chararic, un roi franc, attendit de voir qui gagnerait. Chlodovech n\'oublia pas.','Soissons est en vue, dernier bastion romain du nord. Un seul homme barre la route.']};
+for(const l in L){L[l].talk.forEach((a,i)=>a.unshift(['',CARD[l][i]]));L[l].keys=l=='en'?['Arrows move (twice: charge)  Space sword','C jump  Z kick  X war cry','V throw axe  B hold shield','Break barrels for loot']:['Flèches (2 fois : charge)  Espace épée','C saut  Z pied  X cri de guerre','V lancer  B (tenir) bouclier','Brisez les tonneaux']}
+let items=[],shots=[],lang='en',state='title',music=true,paused=false,keys={},tap={},p,foes,cam=0,wave,lines=[],li=0,after,t=0,ac,beat=0,shake=0,fx=[];
+let ch=0;
+// [subtitle, hero, boss, opening, four battle cards, boss taunt, ending]
+const CH={en:[null,
+['II. Tolbiac and Reims','Chlodovech','Alaman King',['The Alamans press on the Rhine. Queen Chrodechild, Clotilde, urges her husband to accept her God.'],['The battle turns badly. Frankish shields break.','Chlodovech calls on Clotilde’s God: give me victory and I will be baptised.','The Franks rally around their king.','The Alaman king stands his ground.'],'Your new god will not save you!',['The Alaman king falls and his army yields.','At Reims, bishop Remigius baptises Chlodovech, with 3,000 warriors says Gregory of Tours. The exact year is debated.','He beats the Visigoths at Vouillé in 507. At his death in 511, four sons share the kingdom.']],
+['III. The feud of the queens','Sigibert','Chilperic',['Princess Galswintha is found strangled. Her husband King Chilperic soon weds Fredegund.','Her sister Brunhild, queen beside Sigibert, demands vengeance. Sigibert means "bright victory".'],['Brother marches against brother.','Villages burn between the two Frankish kingdoms.','Fredegund, "peace and war", never forgives.','Chilperic is cornered.'],'My queen will have your head!',['Victory seems won. But in 575, as Sigibert is raised on a shield as king, assassins sent by Fredegund stab him.','The feud lasts decades. In 613 Chlothar, Fredegund’s son, has old Brunhild dragged to death by a horse.']],
+['IV. The end of the long hair','Karl','Ragenfrid',['Kings are now often children. The mayors of the palace truly rule.','Karl, "free man", later called Martel, the Hammer, fights for that power.'],['717. Karl marches on Neustria.','The old nobles choose their side.','A king rides with the army, but commands nothing.','Ragenfrid, mayor of Neustria, bars the way.'],'You were never meant to rule!',['Karl wins. In 732, near Poitiers, he defeats an Arab army and his fame grows.','In 751 his son Pepin deposes Childeric III. The last Merovingian’s long hair is cut and he is sent to a monastery.','The Carolingians begin. THE END']]],
+fr:[null,
+['II. Tolbiac et Reims','Chlodovech','Roi alaman',['Les Alamans menacent le Rhin. La reine Clotilde presse son époux d’adopter son Dieu.'],['La bataille tourne mal. Les boucliers francs cèdent.','Chlodovech invoque le Dieu de Clotilde : donne-moi la victoire et je serai baptisé.','Les Francs se rallient à leur roi.','Le roi alaman tient bon.'],'Ton nouveau dieu ne te sauvera pas !',['Le roi alaman tombe, son armée se rend.','À Reims, l’évêque Remi baptise Chlodovech, avec 3 000 guerriers selon Grégoire de Tours. L’année exacte est débattue.','Il bat les Wisigoths à Vouillé en 507. À sa mort en 511, quatre fils se partagent le royaume.']],
+['III. La guerre des reines','Sigibert','Chilpéric',['La princesse Galswinthe est retrouvée étranglée. Son époux, le roi Chilpéric, épouse bientôt Frédégonde.','Sa sœur Brunehaut, reine auprès de Sigibert, réclame vengeance. Sigibert signifie « brillante victoire ».'],['Le frère marche contre le frère.','Les villages brûlent entre les deux royaumes francs.','Frédégonde, « paix et guerre », ne pardonne jamais.','Chilpéric est acculé.'],'Ma reine aura ta tête !',['La victoire semble acquise. Mais en 575, alors qu’on élève Sigibert sur le pavois, des tueurs de Frédégonde le poignardent.','La querelle dure des décennies. En 613, Clotaire, fils de Frédégonde, fait traîner la vieille Brunehaut par un cheval.']],
+['IV. La fin des rois chevelus','Karl','Ragenfred',['Les rois sont souvent des enfants. Les maires du palais gouvernent.','Karl, « homme libre », surnommé Martel, se bat pour ce pouvoir.'],['717. Karl marche sur la Neustrie.','Les grands choisissent leur camp.','Un roi suit l’armée, mais ne commande rien.','Ragenfred, maire de Neustrie, barre la route.'],'Tu n’étais pas fait pour régner !',['Karl l’emporte. En 732, près de Poitiers, il bat une armée arabe et sa gloire grandit.','En 751, son fils Pépin dépose Childéric III. On coupe les longs cheveux du dernier Mérovingien, envoyé au monastère.','Les Carolingiens commencent. FIN']]]};
+for(const l in L)CH[l][0]=[L[l].sub,'Chlodovech','Syagrius',L[l].story,L[l].talk,L[l].end];
+function load(){for(const l in L){const c=CH[l][ch],T=L[l];T.sub=c[0];T.hero=c[1];T.boss=c[2];
+if(!ch){T.story=c[3];T.talk=c[4];T.end=c[5]}else{T.story=c[3].map(x=>['',x]);T.talk=c[4].map((x,i)=>i<3?[['',x]]:[['',x],[c[2],c[5]]]);T.end=c[6].map(x=>['',x]);CARD[l]=c[4]}
+if(!ch)CARD[l]=c[4].map(a=>a[0][1])}}
+load();
+function tone(f,d,type,v,end,at=0){if(!ac)return;const s=ac.currentTime+at,o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,s);if(end)o.frequency.exponentialRampToValueAtTime(end,s+d);a.gain.setValueAtTime(v,s);a.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(a).connect(ac.destination);o.start(s);o.stop(s+d)}
+const TUNES=[[147,0,220,0,196,175,147,0,131,0,147,175,220,0,0,0],[293,0,293,349,392,0,440,392,349,0,330,262,293,0,0,0],[330,392,440,0,494,440,392,330,294,0,330,392,330,0,247,0],[220,220,262,220,294,0,262,220,196,196,247,196,262,247,220,0],[165,175,165,0,247,233,165,0,165,175,196,175,165,0,123,0],[262,0,330,392,523,0,392,0,349,440,392,0,330,0,262,0]];
+setInterval(()=>{if(!music||paused||!ac)return;const b=beat++,n=state=='play'?(wave>3?4:1+(wave%3)):state=='end'?5:0,m=TUNES[n][b%16],bs=[73,73,87,65,82,98][n];
+if(b%2==0)tone(bs*(b%4?2:1),.2,'sawtooth',.04);if(m){const M=m*[1,.89,1.12,.94][ch];tone(M,.22,n%2?'square':'triangle',n%2?.03:.08);tone(M*1.5,.2,'triangle',.025)}if(state=='play'){if(b%(n==4?2:4)==0)tone(110,.18,'sine',.35,35);if(b%8==4)tone(220,.09,'triangle',.18,80)}},150);
+const horn=()=>[147,220,294].forEach((f,i)=>tone(f,.7,'sawtooth',.07,0,i*.25));
+/* backgrounds */
+let seed=7;const rnd=n=>(seed=seed*16807%2147483647)%n;
+function layer(fn){const c=document.createElement('canvas');c.width=640;c.height=224;const q=c.getContext('2d');fn((col,x,y,w=1,h=1)=>{x=(x%640+640)%640;R(col,x,y,w,h,q);if(x+w>640)R(col,x-640,y,w,h,q)});return c}
+const far=layer(P=>{for(let i=0;i<2600;i++){const x=rnd(640),y=84+rnd(40);P(['#143c1c','#205828','#38782c','#5c9838'][rnd(4)],x,y,2,4+rnd(8))}P('#205828',0,118,640,20)});
+const trees=layer(P=>{for(let n=0;n<7;n++){const x=n*92+rnd(30),big=n%3==0,w=big?30:11;for(let y=8;y<130;y++){const e=y>100?(y-100)*(big?1:.35):0,o=Math.sin(y/17+n)*3;for(let i=-e;i<w+e;i++)P(i<-e+2||i>w+e-3?'#1c1008':['#3c2814','#5c4020','#80602c','#a08440'][Math.max(0,Math.min(3,3-((i+e)*4/(w+2*e)|0)+((i*7+(y>>2)*3)%5==0?-1:0)))],x+i+o,y)}
+for(let k=0;k<6;k++){const by=20+rnd(70),d=k%2?1:-1,len=8+rnd(big?30:16);for(let i=0;i<len;i++)P(i%5?'#5c4020':'#1c1008',x+(d>0?w:0)+i*d,by-(i>>1),1,Math.max(1,4-(i>>3)))}}});
+const near=layer(P=>{for(let i=0;i<150;i++){const x=rnd(640),y=118+rnd(22),w=8+rnd(14),h=6+rnd(8);for(let j=0;j<h;j++){const c=Math.round(w/2*Math.sin((j+.7)/(h+.4)*3.14));P('#282830',x-c-1,y+j,c*2+2);P(j<2?'#c0c0b8':j<h/2?'#909090':'#606068',x-c,y+j,c*2);if(j>1)P('#484850',x+(c>>1),y+j,c>>1)}}
+P('#70482c',0,148,640,76);for(let i=0;i<5200;i++)P(['#54341c','#8c5c38','#a87848','#40281c'][rnd(4)],rnd(640),148+rnd(76),1+rnd(3),1);for(let i=0;i<60;i++){const x=rnd(640),y=146+rnd(5);for(let k=0;k<5;k++)P('#38782c',x+k*2,y-rnd(5),1,6)}});
+function scene(){R(['#70d8d0','#687088','#e88848','#e8c878'][ch],0,0,320,224);for(const[c,s]of[[far,.3],[trees,.65],[near,1]]){const x=-(cam*s%640)|0;g.drawImage(c,x,0);g.drawImage(c,x+640,0)}
+if(ch==1){R('#10184050',0,0,320,224);for(let i=0;i<70;i++)R('#b8d0ff90',(i*53+t*2)%320,(i*31+t*7)%224,1,6)}
+if(ch==2){R('#80100030',0,0,320,224);for(let i=0;i<3;i++){const x=((i*170-cam)%510+510)%510-80;R('#281408',x,100,54,44);for(let j=0;j<16;j++)R('#402010',x-6+j*2,100-j*1.5,66-j*4,2);for(let j=0;j<12;j++)R(j%2?'#f8d040':'#f06018',x+4+j*4,88-(t+j*7)%18,3,9)}}
+if(ch==3){R('#a8500028',0,0,320,224);for(let i=0;i<40;i++)R(i%2?'#d86818':'#e8b030',((i*47+t-cam)%320+320)%320,(i*29+t)%224,3,2)}}
+/* sprites: shaded, outlined limbs */
+const SK=['#8c4828','#c87848','#f0b078'],ST=['#48586c','#8898a8','#e0e8f0'],WD=['#402008','#704018','#a06828'],HAIR=['#985010','#d89020','#f8d048'],RED=['#681010','#b02818','#e85838'],BLUE=['#102868','#2450b0','#5888e8'],PUR=['#38104c','#682880','#a058b8'];
+function limb(a,b,c,d,r,col){const f=W.f,dx=c-a,dy=d-b,l=dx*dx+dy*dy||1,pts=[];for(let y=Math.floor(Math.min(b,d)-r-1);y<=Math.max(b,d)+r+1;y++)for(let x=Math.floor(Math.min(a,c)-r-1);x<=Math.max(a,c)+r+1;x++){const u=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/l)),ex=x-a-dx*u,ey=y-b-dy*u,q=Math.hypot(ex,ey);if(q>r+1)continue;const s=-(ex*.5+ey*.85)/r+((x+y)&1)*.18;R(q>r?'#180c08':col[s>.4?2:s>-.3?1:0],W.x+x*f,W.y+y)}}
+const W={};
+function fighter(a,hero){W.x=(a.x-cam)|0;W.y=(a.y-(a.z||0))|0;W.f=a.face;R('#00000060',a.x-cam-13,a.y-2,26,4);if(a.hurt&&t%6<3)return;
+const s=a.down?0:Math.sin((a.walk||0)*.2)*6,k=a.boss?1.35:1.18,m=a.atk?a.move:0,hit=a.atk&&a.atk<13,S=(x1,y1,x2,y2,r,c)=>limb(x1*k,y1*k,x2*k,y2*k,r*k,c),tu=hero?BLUE:a.boss?PUR:RED;
+if(a.down){S(-20,-5,4,-6,6,tu);S(8,-6,16,-7,5,SK);S(4,-4,20,-3,3,SK);return}
+if(hero)S(-4,-44,-11,-24,5,HAIR);else S(-4,-38,-12-s/2,-14,5,a.boss?RED:PUR);
+S(-2,-22,-6-s,-12,4,SK);S(-6-s,-12,-8-s,-2,3,WD);
+if(m=='kick'&&hit){S(2,-22,14,-22,4,SK);S(14,-22,25,-23,3,WD)}else{S(2,-22,6+s,-12,4,SK);S(6+s,-12,7+s,-2,3,WD)}
+S(0,-36,0,-25,7,hero?SK:ST);S(-3,-22,4,-22,5,tu);S(-5,-25,5,-25,2,WD);if(hero)S(-6,-36,5,-26,2,BLUE);
+S(1,-46,2,-45,5,SK);R('#180c08',W.x+4*a.face*k,W.y-47*k,2,1);
+S(-4,-39,-1,-37,2,SK);S(3,-39,6,-37,2,SK);S(-1,-32,-1,-28,1,WD);S(6+s,-12,6+s,-11,3,hero?RED:ST);S(-6-s,-12,-6-s,-11,3,hero?RED:ST);for(let i=-3;i<=4;i+=3)S(i,-23,i-1,-17,1.6,hero?WD:ST);
+if(!hero&&!a.boss&&a.w%2){S(-4,-50,-9,-57,1.4,ST);S(6,-50,11,-57,1.4,ST)}
+if(hero){S(-3,-50,3,-51,3,HAIR);S(-4,-47,-6,-36,3,HAIR)}else{S(-2,-50,4,-50,3,ST);S(-1,-55,a.boss?5:2,-54,2,RED)}
+let e=[9,-29],h=[14,-27],tip=[19,-52];
+if(m=='slash'){e=hit?[12,-35]:[-7,-41];h=hit?[20,-33]:[-8,-50];tip=hit?[43,-28]:[-27,-58]}
+if(m=='back'){e=hit?[11,-32]:[6,-24];h=hit?[19,-38]:[9,-18];tip=hit?[36,-58]:[-10,-8]}
+if(m=='over'||m=='air'){e=hit?[13,-30]:[2,-48];h=hit?[20,-22]:[0,-58];tip=hit?[38,-6]:[-22,-62]}
+if(m=='charge'){e=[10,-32];h=[18,-30];tip=[44,-30]}
+S(2,-38,e[0],e[1],4,SK);S(e[0],e[1],h[0],h[1],3,SK);S(h[0],h[1],tip[0],tip[1],1.6,hero||a.boss?ST:WD);S(h[0],h[1],h[0],h[1],3,SK);S(e[0],e[1],(e[0]+h[0])/2,(e[1]+h[1])/2,3.5,WD);if(a.block){S(13,-33,13,-27,9,RED);S(13,-30,13,-30,3,ST)}
+if(!hero){S(10,-31,11,-21,6,a.boss?PUR:RED);S(10,-27,11,-25,2,ST)}}
+/* game */
+function reset(){p={x:40,y:185,z:0,vz:0,hp:6,lives:3,face:1,atk:0,hurt:0,mp:0,walk:0,combo:0,ct:0,run:0};foes=[];fx=[];items=[];shots=[];p.ax=3;p.gold=0;cam=0;wave=0;paused=false}
+function say(a,fn){lines=a;li=0;after=fn;state='talk'}
+function next(){if(++li>=lines.length){const f=after;li=0;f()}}
+function start(){reset();say(L[lang].story,()=>{state='play';horn()})}
+function spawn(){const w=wave++;for(let i=0;i<[2,3,4,3][w];i++){const boss=w==3&&!i;foes.push({x:cam+(i%2?-25-i*20:345+i*25),y:165+i*19%45,hp:boss?20:4,max:20,boss,face:-1,atk:0,hurt:0,cd:40+i*25,walk:0,move:'slash',w})}
+items.push({x:cam+90+w*40,y:192,type:'barrel'},{x:cam+260,y:168,type:'barrel'});say(L[lang].talk[w],()=>{state='play';horn()})}
+function hit(f,d,down){f.hp-=d;f.hurt=18;f.atk=0;f.x+=p.face*(down?26:7);if(down)f.down=45;p.mp=Math.min(6,p.mp+.4);for(let i=0;i<9;i++)fx.push({x:f.x,y:f.y-32,vx:Math.random()*4-2,vy:-Math.random()*3,n:20});tone(130,.14,'square',.15,40);tone(2200,.06,'sawtooth',.05,600)}
+function strike(move){p.move=move;p.atk=move=='over'||move=='charge'?24:18;p.done=[];tone(700,.1,'sawtooth',.035,150)}
+function press(k){ac=ac||new AudioContext();ac.resume();
+if(k=='m'){music=!music;return}if(k=='l'){lang=lang=='en'?'fr':'en';if(state=='talk'){const w=wave-1;lines=wave?L[lang].talk[w]:L[lang].story}if(state=='end')lines=L[lang].end;return}
+if((k=='p'||k=='escape')&&state!='title'){paused=!paused;return}if(paused)return;
+if(state=='title'){if(k==' ')start();else if(k=='arrowright'||k=='arrowleft'){ch=(ch+(k=='arrowright'?1:3))%4;load()}return}if(state=='talk'||state=='end'){if(k==' ')next();return}if(state=='lose'){if(k==' ')start();return}
+if(k.startsWith('arrow')){const d=k=='arrowright'?1:k=='arrowleft'?-1:0;if(d&&tap.k==k&&t-tap.t<18)p.run=d;tap={k,t}}
+if(p.hurt>15)return;
+if(k=='c'&&!p.z){p.vz=5.2;p.z=.1;tone(200,.15,'square',.05,500)}
+if(k=='x'&&p.mp>=6){p.mp=0;shake=45;horn();foes.forEach(f=>hit(f,f.boss?6:4,true))}
+if(p.atk)return;
+if(k=='v'&&p.ax>0){p.ax--;strike('over');p.done=foes.slice();shots.push({x:p.x+p.face*15,y:p.y,d:p.face,r:0})}
+if(k=='z')strike('kick');if(k==' '){if(p.z)strike('air');else if(p.run)strike('charge');else{p.combo=p.ct>0?(p.combo+1)%3:0;p.ct=34;strike(['slash','back','over'][p.combo])}}}
+function update(){if(paused)return;t++;if(state!='play')return;
+const dx=!!keys.arrowright-!!keys.arrowleft,dy=!!keys.arrowdown-!!keys.arrowup;if(dx!=p.run)p.run=0;p.ct--;
+if(p.z){p.z+=p.vz;p.vz-=.3;if(p.z<=0)p.z=0}
+if(p.hurt)p.hurt--;
+p.block=keys.b&&!p.atk&&!p.z&&!p.hurt;
+for(const q of shots){q.x+=q.d*5;q.r++;const f=foes.find(f=>!f.down&&Math.abs(f.x-q.x)<12&&Math.abs(f.y-q.y)<16);if(f){const d=p.face;p.face=q.d;hit(f,3,true);p.face=d;q.r=99}}shots=shots.filter(q=>q.r<70);
+for(const i of items){const d=Math.abs(i.x-p.x),e=Math.abs(i.y-p.y);
+if(i.type=='barrel'){if(p.atk&&p.atk<13&&d<42&&e<16){i.type=['axe','meat','gold'][(i.x|0)%3];tone(180,.2,'sawtooth',.15,50)}}
+else if(d<14&&e<12&&!p.z){if(i.type=='axe')p.ax+=3;if(i.type=='meat')p.hp=Math.min(6,p.hp+3);if(i.type=='gold')p.gold+=100;i.got=1;tone(660,.1,'square',.06,1320)}}
+items=items.filter(i=>!i.got&&i.x>cam-20);
+if(p.block)p.walk=0;
+else if(!p.atk||p.z||p.move=='charge'){const v=p.run?3:1.5;p.x+=(p.move=='charge'&&p.atk?p.face*3:dx*v);p.y=Math.max(160,Math.min(208,p.y+dy));if(dx&&!p.atk)p.face=dx;p.walk=dx||dy?p.walk+(p.run?2:1):0}
+if(p.atk){p.atk--;if(p.atk<13)for(const f of foes){const d=(f.x-p.x)*p.face,m=p.move;if(!f.down&&!p.done.includes(f)&&d>-8&&d<(m=='kick'?32:46)&&Math.abs(f.y-p.y)<14){p.done.push(f);hit(f,m=='over'||m=='air'?2:1,m!='slash'&&m!='back')}}}
+p.x=Math.max(cam+12,Math.min(cam+(foes.length?308:240),p.x));
+if(!foes.length){if(p.x>cam+170)cam+=p.run?3:1.6;if(wave<4&&cam>=wave*220+40)spawn()}
+let busy=0;for(const f of foes){if(f.hurt)f.hurt--;if(f.down){f.down--;continue}if(f.hurt)continue;const ex=p.x-f.x,ey=p.y-f.y;f.face=ex<0?-1:1;
+if(f.atk){f.atk--;if(f.atk==9&&Math.abs(ex)<44&&Math.abs(ey)<13&&p.block&&p.face==-f.face){tone(1500,.15,'square',.1,400);f.x-=f.face*12}else if(f.atk==9&&Math.abs(ex)<44&&Math.abs(ey)<13&&!p.hurt&&p.z<20){p.hp--;p.hurt=40;p.atk=0;p.run=0;p.x-=f.face<0?9:-9;tone(90,.3,'sawtooth',.18,35)}}
+else{f.cd--;const v=f.boss?.9:.65;if(Math.abs(ex)>32){f.x+=f.face*v;f.walk++}if(Math.abs(ey)>5)f.y+=Math.sign(ey)*.5;else if(Math.abs(ex)<42&&f.cd<0){f.atk=34;f.move=f.boss?'over':'slash';f.cd=f.boss?35:75}}}
+const n=foes.length;for(const f of foes)if(f.hp<1){p.gold+=50;if(f.x%2<1)items.push({x:f.x,y:f.y,type:'axe'})}foes=foes.filter(f=>f.hp>0);if(n&&!foes.length){p.hp=Math.min(6,p.hp+2);if(wave>3){horn();say(L[lang].end,()=>{if(ch<3){ch++;load();start()}else{ch=0;load();state='title'}});state='end'}}
+if(p.hp<1){if(--p.lives){p.hp=6;p.hurt=80}else state='lose'}}
+function axe(x,y,r){const c=Math.cos(r),n=Math.sin(r);W.x=x|0;W.y=y|0;W.f=1;limb(-7*c,-7*n,7*c,7*n,1.5,WD);limb(7*c,7*n,7*c-6*n,7*n+6*c,3,ST)}
+function loot(i){const x=i.x-cam,y=i.y;W.x=x|0;W.y=y|0;W.f=1;R('#0006',x-9,y-2,18,3);if(i.type=='barrel'){limb(0,-18,0,-8,9,WD);R('#8898a8',x-9,y-17,19,2);R('#8898a8',x-9,y-8,19,2)}else if(i.type=='axe')axe(x,y-8,-1);else if(i.type=='meat'){limb(-4,-7,3,-7,6,RED);limb(6,-7,11,-7,1.5,ST)}else for(let k=0;k<5;k++)limb(k*4-8,-3-(k%2)*3,k*4-8,-3-(k%2)*3,2.5,HAIR)}
+function text(s,x,y,c='#fff',n=10,al='center'){g.font=`bold ${n}px monospace`;g.textAlign=al;g.fillStyle='#101040';g.fillText(s,x+1,y+1);g.fillStyle=c;g.fillText(s,x,y)}
+function wrap(s,x,y){g.font='bold 9px monospace';let l='';for(const w of s.split(' ')){if(g.measureText(l+w).width>240){text(l,x,y,'#fff',9,'left');y+=12;l=''}l+=w+' '}text(l,x,y,'#fff',9,'left')}
+function box(y,h){R('#e8c060',6,y,308,h);R('#101030',8,y+2,304,h-4)}
+function draw(){const T=L[lang];g.save();if(shake&&!paused){shake--;g.translate(Math.random()*6-3,Math.random()*4-2)}if(state=='title')cam+=.4;scene();
+if(state=='title'){box(34,70);text(T.title,160,62,'#f8d048',19);text(T.sub,160,88);fighter({x:cam+160,y:194,face:1,atk:t%90<13?12:t%90<20?18:0,move:'over'},true);text('◀ '+(ch+1)+'/4 ▶   '+T.go,160,212,t%60<40?'#fff':'#888')}
+else{items.forEach(loot);shots.forEach(q=>axe(q.x-cam,q.y-32,q.r*.6*q.d));[...foes,p].sort((a,b)=>a.y-b.y).forEach(a=>fighter(a,a==p));
+if(shake)for(let x=0;x<320;x+=40){R('#f87820',x+t*7%40,150+x%50,8,60);R('#f8e048',x+t*7%40+2,160+x%50,4,50)}
+if(!paused)for(const s of fx){s.x+=s.vx;s.y+=s.vy;s.vy+=.2;s.n--;R(s.n&2?'#fff':'#f8a020',s.x-cam,s.y,2,2)}fx=fx.filter(s=>s.n>0);
+text('STAGE '+(ch+1),8,14,'#fff',11,'left');for(let i=0;i<6;i++){R('#fff',76+i*16,4,16,13);R(i<(p.mp|0)?'#c01810':'#181848',77+i*16,5,14,11);text(i+1,84+i*16,14,'#fff',8)}
+for(let i=0;i<6;i++){R('#fff',8+i*25,209,23,10);R(i<p.hp?'#2838c8':'#202030',9+i*25,210,21,8)}text(p.lives,166,219,'#fff',14);axe(190,213,-1);text('×'+p.ax,210,218);text(p.gold,312,218,'#f8d048',11,'right');
+const b=foes.find(f=>f.boss);if(b){R('#400',190,8,120,6);R('#f83020',190,8,b.hp*6,6);text(T.boss,310,24,'#fff',9,'right')}
+if(state=='play'&&!foes.length&&t%40<28)text('▶▶',290,70,'#f8d048',18);
+if(state=='talk'||state=='end'){if(state=='end')R('#000a',0,0,320,224);const[who,s]=lines[li]||['',''];box(24,70);if(who){box(96,62);R('#70d8d0',12,100,54,54);g.save();g.beginPath();g.rect(12,100,54,54);g.clip();g.translate(39,190);g.scale(2,2);const c=cam;cam=0;fighter({x:0,y:0,face:1,boss:who==L[lang].boss},who==L[lang].hero);cam=c;g.restore();text(who,76,112,'#f8d048',11,'left')}
+if(!who){R('#000',0,0,320,224);box(14,196);R('#402008',14,20,292,184);text(T.title,160,40,'#f8d048',13);axe(70,62,-.8);axe(250,62,-2.3);wrap(s,40,92);if(t%60<40)text('▼ Space / tap',160,194,'#8cf')}else wrap(s,20,40);if(who)text('▼',305,88,'#8cf',8,'right')}
+if(state=='lose'){box(90,40);text(T.lose,160,113,'#fff',9)}}
+g.restore();
+if(paused){R('#000b',0,0,320,224);box(10,204);T.pause.forEach((s,i)=>text(s+(i==1?(music?'ON':'OFF'):''),160,34+i*20,'#f8d048',12));T.keys.forEach((s,i)=>text(s,160,116+i*11,'#fff',8));wrap(CARD[lang][Math.max(0,wave-1)],40,170)}}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==' '||k.startsWith('arrow'))e.preventDefault();keys[k]=1;if(!e.repeat)press(k)});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>{keys={};if(state=='play')paused=true});
+cv.onpointerdown=e=>{const y=e.offsetY/cv.clientHeight*224;if(paused){const i=Math.floor((y-20)/20);if(i==0)press('p');if(i==1)press('m');if(i==2)press('l');if(i==3){press('p');start()}}else press(' ')};
+const el=id=>document.getElementById(id),btn=(par,n,k)=>{const b=document.createElement('button');b.textContent=n;b.onpointerdown=e=>{e.preventDefault();keys[k]=1;press(k)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>keys[k]=0;par.append(b)};
+btn(el('top'),'⏸ Pause','p');btn(el('top'),'EN / FR','l');btn(el('top'),'♫ On / Off','m');
+for(const set of [[0,['▲','arrowup'],0,['◀','arrowleft'],0,['▶','arrowright'],0,['▼','arrowdown']],[['AXE','v'],['CRY','x'],['JUMP','c'],['BLOCK','b'],['KICK','z'],['SWORD',' ']]]){const d=document.createElement('div');el('pad').append(d);for(const a of set)a?btn(d,...a):d.append(document.createElement('span'))}
+reset();let last=0,acc=0;(function loop(now=0){acc+=Math.min(100,now-last);last=now;while(acc>=16.6){update();acc-=16.6}draw();requestAnimationFrame(loop)})();
+</script></body></html>
